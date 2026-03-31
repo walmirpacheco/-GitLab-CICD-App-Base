@@ -6,6 +6,8 @@ criar_imagens:
   stage: build
   tags:
     - gcp
+  before_script:
+    - docker login -u $DOCKER_HUB_USER -p $DOCKER_HUB_PASSWORD
   script:
     - docker build -t walmirpacheco/gcp-projeto1:1.0 app/.
     - docker push walmirpacheco/gcp-projeto1:1.0
