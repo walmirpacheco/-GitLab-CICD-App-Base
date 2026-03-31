@@ -1,0 +1,6 @@
+From httpd:latest
+
+WORKDIR /usr/local/apache2/htdocs/
+copy . /usr/local/apache2/htdocs/
+
+EXPOSE 80

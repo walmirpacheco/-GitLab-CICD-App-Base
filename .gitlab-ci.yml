@@ -1,0 +1,20 @@
+stages:
+  - build
+  - deploy
+
+criar_imagens:
+  stage: build
+  tags:
+    - gcp
+  script:
+    - docker build -t walmirpacheco/gcp-projeto1:1.0 app/.
+    - docker push walmirpacheco/gcp-projeto1:1.0
+
+executar_imagens:
+  stage: deploy
+  needs:
+    - criar_imagens
+  tags:
+    - gcp
+  script:
+    - docker run -d --name webserver -p 80:80 walmirpacheco/gcp-projeto1:1.0
